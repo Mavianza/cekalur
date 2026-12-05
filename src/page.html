@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CekAlur · Periksa flowchart</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/diagram.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="frame mast-inner">
+    <span class="brand"><span class="branch" aria-hidden="true">↳</span>CekAlur</span>
+    <span class="local">Editor flowchart lokal</span>
+  </div></header>
+
+  <main class="frame">
+    <header class="heading">
+      <div>
+        <h1>Periksa jalur dalam flowchart</h1>
+        <p>Susun simpul dan panah, lalu telusuri cabang yang buntu atau berulang.</p>
+      </div>
+      <button id="demo" class="outline" type="button" disabled>Muat contoh fiktif</button>
+    </header>
+
+    <div id="message-bar" class="message-bar">
+      <p id="notice" role="status" aria-live="polite">Memuat proyek lokal…</p>
+      <button id="reload" class="quiet" type="button" hidden>Muat ulang proyek</button>
+    </div>
+
+    <div class="workbench">
+      <aside class="editor" aria-label="Editor alur">
+        <div class="rename">
+          <label for="name">Nama proyek<input id="name" value="Alur baru" maxlength="72" disabled></label>
+          <button id="rename" class="outline" type="button" disabled>Simpan</button>
+        </div>
+        <section aria-labelledby="nodes-heading">
+          <header class="editor-head">
+            <h2 id="nodes-heading">Simpul <span id="node-count">0</span></h2>
+            <button id="add-node" class="outline" type="button" disabled>Tambah simpul</button>
+          </header>
+          <ul id="nodes" class="items"></ul>
+          <p id="no-nodes" class="empty">Tambahkan simpul awal, proses, keputusan, atau akhir.</p>
+        </section>
+        <section aria-labelledby="edges-heading">
+          <header class="editor-head">
+            <h2 id="edges-heading">Panah <span id="edge-count">0</span></h2>
+            <button id="add-edge" class="outline" type="button" disabled>Tambah panah</button>
+          </header>
+          <ul id="edges" class="items"></ul>
+          <p id="no-edges" class="empty">Panah menentukan urutan langkah dan cabang.</p>
+        </section>
+        <div class="project-tools">
+          <input id="file" type="file" accept="application/json,.json" hidden>
+          <button id="import" class="quiet" type="button" disabled>Buka JSON</button>
+          <button id="backup" class="quiet" type="button" disabled>Simpan JSON</button>
+          <button id="clear" class="quiet" type="button" disabled>Kosongkan</button>
+        </div>
+      </aside>
+
+      <div class="review">
+        <section class="map" aria-labelledby="map-title">
+          <header class="map-head">
+            <div><h2 id="map-title">Pratinjau diagram</h2><p id="map-sub">Simpul akan ditata otomatis.</p></div>
+            <button id="download" class="primary" type="button" disabled>Unduh draw.io</button>
+          </header>
+          <div id="map-empty" class="map-empty">
+            <p>Belum ada diagram.</p>
+            <span>Tambah simpul di editor atau muat contoh.</span>
+          </div>
+          <div id="viewport" class="viewport" tabindex="0" role="region" aria-label="Diagram yang dapat digulir" hidden>
+            <canvas id="canvas" aria-label="Diagram flowchart. Gunakan daftar simpul untuk mengedit dengan keyboard."></canvas>
+          </div>
+        </section>
+
+        <section class="checks" aria-labelledby="checks-title">
+          <header class="check-head">
+            <div><h2 id="checks-title">Hasil pemeriksaan</h2><p id="check-meta">Hasil akan muncul setelah simpul ditambahkan.</p></div>
+            <button id="clear-trace" class="quiet" type="button" hidden>Hapus sorotan</button>
+          </header>
+          <p id="verdict" class="verdict" hidden></p>
+          <p id="trace" class="trace" hidden></p>
+          <ul id="issues" class="issues"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="form" novalidate>
+      <h2 id="dialog-title"></h2>
+      <div id="node-fields" class="fields">
+        <label for="node-title">Judul simpul<input id="node-title" maxlength="72" required></label>
+        <label for="kind">Jenis simpul
+          <select id="kind"><option value="start">Mulai</option><option value="step">Proses</option><option value="choice">Keputusan</option><option value="end">Selesai</option></select>
+        </label>
+      </div>
+      <div id="edge-fields" class="fields">
+        <label for="from">Dari simpul<select id="from"></select></label>
+        <label for="to">Ke simpul<select id="to"></select></label>
+        <label for="edge-label">Label cabang (opsional)<input id="edge-label" maxlength="36" placeholder="Misalnya Ya atau Tidak"></label>
+      </div>
+      <p id="dialog-error" class="dialog-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="remove" class="danger" type="button" hidden>Hapus</button>
+        <div><button id="cancel" class="outline" type="button">Batal</button><button id="save" class="primary" type="submit">Simpan</button></div>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
